@@ -1,0 +1,16 @@
+th{
+  background-color: #2C8C74;
+  color: white;
+  padding: 20px;
+}
+
+.search-input:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+td{
+  padding: 5px;
+}
+

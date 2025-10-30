@@ -1,0 +1,183 @@
+<mat-drawer-container class="example-container " autosize>
+
+  <mat-drawer #drawer class="example-sidenav flex" mode="over" autoFocus="false">
+    @if(loggedAdmin){
+      <ul class="text-md navigations mt-20">
+        <div class="text-center m-auto w-fit p-4">
+          <img src="assets/images/logo_amc.png" alt="" class="mb-10">
+        </div>
+        <!-- #0c0e10 -->
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74] cursor-pointer transition-all ease-linear">
+            <a routerLink="/devices" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded">devices</span>
+              <span class=" font-light">Devices</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74] cursor-pointer transition-all ease-linear">
+            <a routerLink="installations" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">network_node</span>
+              <span class=" font-light">Installations</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74]  cursor-pointer transition-all ease-linear">
+            <a routerLink="/users" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">person</span>
+              <span class=" font-light">Users</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74]   cursor-pointer transition-all ease-linear">
+            <a routerLink="/license" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">license</span>
+              <span class=" font-light">Licence</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74]   cursor-pointer transition-all ease-linear">
+            <a routerLink="/about" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">info</span>
+              <span class=" font-light">About</span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    }
+    @else if(loggedDistr || loggedService){
+      <ul class="text-md navigations mt-20">
+        <div class="text-center m-auto w-fit ">
+          <img src="assets/images/logo_amc.png" alt="" class="mb-10">
+        </div>
+        <!-- #0c0e10 -->
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74] cursor-pointer transition-all ease-linear">
+            <a routerLink="/devices" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded">devices</span>
+              <span class=" font-light">Devices</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74] cursor-pointer transition-all ease-linear">
+            <a routerLink="installations" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">network_node</span>
+              <span class=" font-light">Installations</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74]  cursor-pointer transition-all ease-linear">
+            <a routerLink="/users" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">person</span>
+              <span class=" font-light">Users</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74]   cursor-pointer transition-all ease-linear">
+            <a routerLink="/about" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">info</span>
+              <span class=" font-light">About</span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    }
+    @else if(loggedUser){
+      <ul class="text-md navigations mt-20">
+        <div class="text-center m-auto w-fit ">
+          <img src="assets/images/logo_amc.png" alt="" class="mb-10">
+        </div>
+        <!-- #0c0e10 -->
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74] cursor-pointer transition-all ease-linear">
+            <a routerLink="/devices" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded">devices</span>
+              <span class=" font-light">Devices</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74] cursor-pointer transition-all ease-linear">
+            <a routerLink="installations" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">network_node</span>
+              <span class=" font-light">Installations</span>
+            </a>
+          </div>
+        </li>
+
+        <li>
+          <div class="p-4 hover:bg-white hover:text-[#2C8C74]   cursor-pointer transition-all ease-linear">
+            <a routerLink="/about" class="flex items-center justify-start gap-2" (click)="drawer.close()">
+              <span class="material-symbols-rounded ">info</span>
+              <span class=" font-light">About</span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    }
+    <!-- <div class="mt-[90%] text-center p-5">
+      <span>&copy; 2024 Aragon S.r.l.</span>
+    </div> -->
+  </mat-drawer>
+
+
+
+  <!-- header section -->
+  <div class="example-sidenav-content bg-center bg-no-repeat bg-cover ">
+    <div type="button" mat-button>
+      <header class="bg-white border-2 border-b-[#2C8C74] p-3 flex justify-between">
+        <div class="cursor-pointer text-[#2C8C74] flex items-center text-xl font-medium gap-2 hover:text-[#5a5a5a]" (click)="drawer.toggle()">
+          <span class="material-symbols-rounded">menu</span>
+          <span>MENU</span>
+        </div>
+
+        <div>
+          <p>{{userData}}</p>
+        </div>
+
+        <div class="cursor-pointer flex text-[#2C8C74] items-center text-xl font-medium gap-2 hover:text-[#5a5a5a]" [matMenuTriggerFor]="menu">
+          <span class="material-symbols-rounded" >person</span>
+          <span>{{username}}</span>
+          <div class="profile-dialog">
+            <mat-menu #menu="matMenu">
+              <!-- <div mat-menu-item disabled>
+                <span class="material-symbols-rounded ">settings</span>
+                <span>Profile</span>
+              </div> -->
+              <button mat-menu-item class="hover:text-[#2C8C74]" (click)="logoutUser()">
+                <span class="material-symbols-rounded ">logout</span>
+                Logout
+              </button>
+            </mat-menu>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- page content -->
+    <div>
+        <router-outlet></router-outlet>
+    </div>
+
+    <!-- logo dell'azienda -->
+    <!-- <div class="w-fit m-auto relative top-[70%] ">
+      <img src="assets/images/logo_amc.png" alt="logo_eurosun">
+    </div> -->
+  </div>
+
+</mat-drawer-container>

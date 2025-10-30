@@ -1,0 +1,11 @@
+.login-hero{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../../../assets/images/amcota_sfondo.jpg');
+    background-position: right;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  input{
+    padding: 10px;
+    margin-top: 15px;
+  }

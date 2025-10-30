@@ -1,0 +1,9 @@
+{
+  "/aq-iot-server-frontend/api/*":{
+    "target": "https://amcota.aq-iot.net/aq-iot-server-frontend/api",
+    "secure": false,
+    "logLevel": "debug",
+    "changeOrigin": true,
+    "pathRewrite":{"^/aq-iot-server-frontend/api": ""}
+  }
+}

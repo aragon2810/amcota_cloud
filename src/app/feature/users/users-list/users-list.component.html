@@ -1,0 +1,142 @@
+<div class="overflow-hidden">
+  <div
+    class="flex gap-5 mt-4 mx-5"
+  >
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded bg-white p-2 rounded-full">supervisor_account</span>
+      <span class="text-xl font-medium"
+        >Total Users : {{users.length}}</span
+      >
+    </div>
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded  bg-white p-2 rounded-full">power_settings_new</span>
+      <span class="text-xl font-medium">Active Users : {{ activeUsers.length }}</span>
+    </div>
+  </div>
+
+  <!-- la tabella per la visualizzazione dei dati-->
+  <div class="card p-4">
+    <div class="mb-5 p-[10px] flex justify-between items-center">
+      <div>
+        <span class=" bg-[#2c8c745b] p-3 text-[#2C8C74]">Filter by : </span>
+        <span class="p-input-icon-left">
+          <input
+            type="text"
+            pInputText
+            placeholder="Username, Name"
+            (input)="applyGlobalFilter($event)"
+            class="search-input p-[13px] border-1 "
+          />
+        </span>
+      </div>
+      @if(profileName !== "SERVICE" && profileName !== "USER"){
+        <div class="bg-[#2c8c745b] p-[5px] rounded-full shadow-md cursor-pointer" (click)="openDialog()">
+          <p class="rounded-full w-[25px] h-[25px] text-center m-1 ">
+            <span class="material-symbols-rounded text-[#2C8C74]">add</span>
+          </p>
+        </div>
+      }
+
+
+    </div>
+    @if(users.length > 0){
+      <!-- [rowsPerPageOptions]="[10]" -->
+    <p-table
+      #dt
+      [value]="users"
+      [paginator]="true"
+      [rows]="7"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Total users: {totalRecords}"
+      styleClass="p-datatable-striped"
+      class="shadow-2xl text-center"
+      [globalFilterFields]="['username', 'name']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Enabled</th>
+          <th>Username</th>
+          <th>Name</th>
+          <th>User Level</th>
+          <th>Creation Date</th>
+          <th>Recover Mail</th>
+          <th>Alarm Mail 1</th>
+          <th>Alarm Mail 2</th>
+          <th>Edit</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-user>
+        <tr class="hover:bg-[#2c8c745b] border-1">
+          <td>
+            @if(user.enabled == true){
+              <span class="material-symbols-rounded text-[#4bd14b] cursor-pointer text-4xl"
+              >check</span
+            >
+            }
+          </td>
+          <td>{{user.username}}</td>
+          <td>{{user.name}}</td>
+          <td>{{user.authList}}</td>
+          <td>{{user.creationDate | date : 'dd/MM/yyyy' }}</td>
+          <td>{{user.email}}</td>
+          <td>{{user.serviceEmail1}}</td>
+          <td>{{user.serviceEmail2}}</td>
+          <td>
+            <span
+              class="material-symbols-rounded text-[#2C8C74] cursor-pointer text-4xl" (click)="openEditDialog(user)"
+              >edit</span
+            >
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="20" class="font-medium p-4 text-left">No user found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    } @else {
+    <p-table
+      [paginator]="true"
+      [rows]="6"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Total users: {totalRecords}"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      styleClass="p-datatable-striped"
+      class="shadow-2xl"
+      [globalFilterFields]="['username', 'name']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Enabled</th>
+          <th>Username</th>
+          <th>Name</th>
+          <th>User Level</th>
+          <th>Creation Date</th>
+          <th>Recover Mail</th>
+          <th>Alarm Mail 1</th>
+          <th>Alarm Mail 2</th>
+          <th>Edit</th>
+        </tr>
+        <tr class="bg-white">
+          <td class="m- font-bold p-5">NO USER AVAILABLE</td>
+          <!-- non togliere altrimenti sballa la tabella -->
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <!-- /non togliere altrimenti sballa la tabella -->
+        </tr>
+      </ng-template>
+
+    </p-table>
+    }
+  </div>
+</div>

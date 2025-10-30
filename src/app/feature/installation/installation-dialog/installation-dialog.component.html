@@ -1,0 +1,80 @@
+<div class="p-4">
+  <div class="flex justify-between items-center">
+    <div>
+      <h2 clasS="m-0">Installation [New Installation]</h2>
+    </div>
+    <div class="bg-[#dd2323] p-[5px] rounded-full cursor-pointer shadow-md">
+      <p class="rounded-full w-[25px] h-[25px] text-center m-1" (click)="clearInstallation()">
+        <span class="material-symbols-rounded text-white">delete</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="pt-4">
+    <form [formGroup]="installationForm" (submit)="insertInstallation()">
+      <div>
+        <mat-form-field class="w-[40%] text-black">
+          <mat-label>Name</mat-label>
+          <input matInput class="text-black" formControlName="name">
+        </mat-form-field>
+      </div>
+
+      <div class="flex justify-between gap-4">
+        <div>
+          <mat-form-field>
+            <mat-label>Distributor</mat-label>
+            <mat-select formControlName="distributor">
+              <mat-option>----</mat-option>
+              @for(profile of distributorProfile; track profile){
+                <mat-option [value]="profile.distribParentName">{{profile.distribParentName}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field>
+            <mat-label>Service</mat-label>
+            <mat-select formControlName="service">
+              <mat-option>----</mat-option>
+              @for(profile of serviceProfile; track profile){
+                <mat-option [value]="profile.serviceParentName">{{profile.serviceParentName}}</mat-option>
+              }
+
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field>
+            <mat-label>User</mat-label>
+            <mat-select multiple  formControlName="user">
+              <mat-option>----</mat-option>
+              @for(profile of userProfile; track profile){
+                <mat-option [value]="profile.name">{{profile.name}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <mat-form-field class="w-full">
+          <mat-label>Note</mat-label>
+          <textarea matInput formControlName="note"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <button class="bg-white shadow-md p-2 w-[10%] rounded-md font-medium" (click)="closeDialog($event)">Close</button>
+        @if(installationForm.invalid){
+          <button class="bg-[#e7e7e7] text-white shadow-md p-2 w-[10%] rounded-md font-medium" disabled>Save</button>
+        }
+        @else {
+          <button class="bg-[#b3854a] text-white shadow-md p-2 w-[10%] rounded-md font-medium">Save</button>
+        }
+      </div>
+    </form>
+
+  </div>
+</div>

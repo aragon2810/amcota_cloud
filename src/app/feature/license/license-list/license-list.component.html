@@ -1,0 +1,114 @@
+<div class="overflow-hidden">
+  <div
+    class="flex gap-5 mt-4 mx-5"
+  >
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded  bg-white p-2 rounded-full">network_node</span>
+      <span class="text-xl font-medium"
+        >Total Licences : {{ licence.length }}</span
+      >
+    </div>
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded  bg-white p-2 rounded-full">warning</span>
+      <span class="text-xl font-medium">Licences Available : {{ licence.length - licenceUsed.length }}</span>
+    </div>
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded  bg-white p-2 rounded-full">link</span>
+      <span class="text-xl font-medium "
+        >Licences Used : {{ licenceUsed.length }}</span
+      >
+    </div>
+  </div>
+
+  <!-- la tabella per la visualizzazione dei dati-->
+  <div class="card p-4">
+    <div class="mb-5 p-[10px] flex justify-between items-center">
+      <div>
+        <span class=" bg-[#2c8c745b] p-3 text-[#2C8C74]">Filter by : </span>
+        <span class="p-input-icon-left">
+          <input
+            type="text"
+            pInputText
+            placeholder="Device name"
+            (input)="applyGlobalFilter($event)"
+            class="search-input p-[13px] border-1 "
+          />
+        </span>
+      </div>
+
+    </div>
+    @if(licence.length > 0){
+    <p-table
+      #dt
+      [value]="licence"
+      [paginator]="true"
+      [rows]="7"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Total licences: {totalRecords}"
+      [rowsPerPageOptions]="[10]"
+      styleClass="p-datatable-striped"
+      class="shadow-2xl text-center"
+      [globalFilterFields]="['code', 'controllerCode']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>N° Licence</th>
+          <th>Start Licence</th>
+          <th>Expired Licence</th>
+          <th>Device Name</th>
+          <th>Device ID</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-install>
+        <tr class="hover:bg-[#2c8c745b] border-1">
+          <td>{{ install.code }}</td>
+          <td>{{ install.startDate }}</td>
+          <td>{{ install.endDate }}</td>
+          <td>{{install.controllerName}}</td>
+          <td>{{install.controllerCode}}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="20" class="font-medium p-4 text-left">No licence found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    } @else {
+    <p-table
+      [paginator]="true"
+      [rows]="6"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Total licenses: {totalRecords}"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      styleClass="p-datatable-striped"
+      class="shadow-2xl"
+      [globalFilterFields]="['installation', 'serialNumber']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>N° Licence</th>
+          <th>Start Licence</th>
+          <th>Expired Licence</th>
+          <th>Device Name</th>
+          <th>Device ID</th>
+        </tr>
+        <tr class="bg-white">
+          <td class="m- font-bold p-5">NO LICENCE AVAILABLE</td>
+          <!-- non togliere altrimenti sballa la tabella -->
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <!-- /non togliere altrimenti sballa la tabella -->
+        </tr>
+      </ng-template>
+      <div>tr</div>
+    </p-table>
+    }
+  </div>
+</div>
+

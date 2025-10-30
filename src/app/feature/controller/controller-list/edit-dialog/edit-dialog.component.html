@@ -1,0 +1,92 @@
+<div class="p-4 w-full">
+  <div class="flex justify-between items-center gap-4">
+    <div>
+      <h2 class="m-0">Device [{{controller.code}}]</h2>
+    </div>
+    <div class="bg-[#dd2323] p-[5px] rounded-full cursor-pointer shadow-md" (click)="clearEdited()">
+      <p class="rounded-full h-[25px] text-center m-1">
+        <span class="material-symbols-rounded text-white">delete</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="pt-4">
+    <form [formGroup]="editForm" (submit)="saveEdited()">
+      <div class="flex justify-between gap-8">
+        <div>
+          <mat-form-field class="text-black">
+            <mat-label>Name</mat-label>
+            <input matInput class="text-black" [value]="controller.name" formControlName="name">
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field class=" text-black">
+            <mat-label>Serial N°</mat-label>
+            <input matInput class="text-black" [value]="controller.serialNumber" formControlName="serialNumber">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="flex justify-between gap-4">
+        <div>
+          <mat-form-field class=" text-black">
+            <mat-label>Description</mat-label>
+            <input matInput class="text-black" formControlName="description" [value]="controller.description">
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field class=" text-black">
+            <mat-label>Installation</mat-label>
+            <mat-select [value]="controller.installationName" formControlName="installationName">
+              @for(inst of installations; track inst){
+                <mat-option [value]="inst.name" >{{inst.name}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        @if(controller.enabled){
+          <div class="flex items-center">
+            <span class="material-symbols-rounded text-[gray]">check</span>
+            <p class="m-0">Licence Activated</p>
+          </div>
+        }
+        @else {
+          <div>
+            Licence duration (years):
+            <mat-form-field class=" text-black">
+              <mat-select [(value)]="durataLicenza">
+                @for(year of licenceYears; track year){
+                  <mat-option [value]="year">{{year}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button class="bg-[#273285] hover:bg-[#273285a6] rounded-md text-white p-1" (click)="attivaLicenza()">Enable</button>
+          </div>
+        }
+      </div>
+
+      <div>
+        <mat-form-field class="w-full">
+          <mat-label>Note</mat-label>
+          <textarea matInput formControlName="note"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="flex gap-2">
+        <button class="bg-white shadow-md p-2 rounded-md font-medium cursor-pointer" (click)="closeDialog($event)">Close</button>
+        <button class="bg-[#2C8C74] text-white shadow-md p-2 rounded-md font-medium hover:bg-[#ddab68] transition-all cursor-pointer">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+

@@ -1,0 +1,27 @@
+<div class="login-hero h-full">
+  <div class="wrapper w-full text-center relative top-40 m-0 ">
+    <div class="logo flex items-center justify-center p-5 ">
+      <!-- LOGO AZIENDALE -->
+      <img src="./assets/images/logo_amc.png" alt="logo amcota" class="w-[200px]">
+    </div>
+    <!-- FORM PER IL LOGIN -->
+    <div class="">
+      <div class="form m-auto w-fit relative text-white rounded-lg ">
+        <form class="example-form p-5" [formGroup]="LoginUserForm" (submit)="loginUser()">
+          <mat-form-field class="example-full-width">
+            <mat-label class="text-lg text-white">Username</mat-label>
+            <input type="text" matInput class="username" formControlName="username">
+          </mat-form-field>
+
+          <mat-form-field class="example-full-width">
+            <mat-label class="text-lg text-white">Password</mat-label>
+            <input type="password" matInput formControlName="password">
+          </mat-form-field>
+
+          <button id="btn_login" mat-raised-button class="w-[40%] mt-4">Login</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

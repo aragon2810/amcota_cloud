@@ -1,0 +1,44 @@
+
+
+::ng-deep #vncDialog{
+    padding: 3px !important;
+    overflow: initial;
+    width: 0;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#vncContainer{
+    border: solid 3px #ffffff;
+    border-radius: 5px;
+}
+
+.vncCloseButton{
+    /* position: absolute; */
+    cursor: pointer;
+    background-color: #CC0000 !important;
+    top: 0;
+    right: 0;
+    margin: 20px;
+    position:fixed;
+    border: none;
+}
+
+.boxLoading{
+    width: max-content;
+    background-color: #ffffff;
+    padding: 10px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    .boxText{
+        margin:0 10px 0 0;
+    }
+}
+
+.boxTitle{
+    font-size: large;
+    font-weight: 500;
+}

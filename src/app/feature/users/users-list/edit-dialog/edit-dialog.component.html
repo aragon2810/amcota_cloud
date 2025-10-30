@@ -1,0 +1,132 @@
+<div class="p-4">
+  <div class="flex justify-between items-center">
+    <div>
+      <h2 clasS="m-0">User [{{user.username}}]</h2>
+    </div>
+    <div class="bg-[#dd2323] p-[5px] rounded-full cursor-pointer shadow-md" (click)="clearEdited()">
+      <p class="rounded-full w-[25px] h-[25px] text-center m-1">
+        <span class="material-symbols-rounded text-white">delete</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="pt-4">
+    <form [formGroup]="userEdit" (submit)="saveEditedUser()">
+      <div class="flex gap-20">
+        <div>
+          <mat-form-field class="w-full text-black">
+            <mat-label>Username</mat-label>
+            <input matInput class="text-black" formControlName="username"/>
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field class="text-black">
+            <mat-label>Name</mat-label>
+            <input matInput class="text-black" formControlName="name"/>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <mat-form-field>
+          <mat-label class="flex justify-center items-center gap-1">
+            <div>
+              <span class="material-symbols-rounded">account_circle</span>
+            </div>
+            Profile
+          </mat-label>
+          <mat-select formControlName="service">
+            <mat-option [value]="profiles.USER" >USER</mat-option>
+            <mat-option [value]="profiles.DISTR">DISTR</mat-option>
+            <mat-option [value]="profiles.SERVICE">SERVICE</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="flex justify-between gap-4">
+        <div>
+          <mat-form-field class="example-full-width">
+            <mat-label>Password</mat-label>
+            <input
+              matInput
+              [value]="user.clearPassword"
+              formControlName="password"
+              [type]="hidePassword ? 'password' : 'text'"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              [attr.aria-label]="'Hide password'"
+              [attr.aria-pressed]="hidePassword"
+              (click)="togglePasswordVisibility($event)"
+            >
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+
+        <div>
+          <mat-form-field class="example-full-width">
+            <mat-label>Confirm password</mat-label>
+            <input
+              matInput
+              formControlName="confirmPassword"
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              [attr.aria-label]="'Hide password'"
+              [attr.aria-pressed]="hideConfirmPassword"
+              (click)="toggleConfirmPasswordVisibility($event)"
+            >
+              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div >
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email"/>
+        </mat-form-field>
+      </div>
+
+      <div class="flex gap-20">
+        <div>
+          <mat-form-field>
+            <mat-label>Email Alarm 1</mat-label>
+            <input matInput formControlName="emailAlarm1"/>
+          </mat-form-field>
+        </div>
+        <div>
+          <mat-form-field>
+            <mat-label>Email Alarm 2</mat-label>
+            <input matInput formControlName="emailAlarm2"/>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div>
+        <mat-slide-toggle formControlName="enabled"> Enable User</mat-slide-toggle>
+      </div>
+
+
+      <div>
+        <mat-form-field class="w-full">
+          <mat-label>Note</mat-label>
+          <textarea matInput formControlName="note"></textarea>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <button class="bg-white shadow-md p-2 w-[10%] rounded-md font-medium" (click)="closeDialog()">Close</button>
+        <button class="bg-[#b3854a] text-white shadow-md p-2 w-[10%] rounded-md font-medium">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+

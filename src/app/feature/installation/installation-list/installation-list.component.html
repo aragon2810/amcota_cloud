@@ -1,0 +1,151 @@
+<div class="overflow-hidden">
+  <div
+    class="flex gap-5 mt-4 mx-5"
+  >
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded  bg-white p-2 rounded-full">network_node</span>
+      <span class="text-xl font-medium"
+        >Total Installations : {{ installations.length }}</span
+      >
+    </div>
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded bg-white p-2 rounded-full">warning</span>
+      <span class="text-xl font-medium">Alarm : {{ totalAlarms }}</span>
+    </div>
+    <div class="flex items-center justify-center gap-2 text-[#2C8C74] bg-[#2c8c745b] p-3 w-fit rounded-md shadow-md">
+      <span class="material-symbols-rounded bg-white p-2 rounded-full">link</span>
+      <span class="text-xl font-medium "
+        >Offline : {{ totalOfflines }}</span
+      >
+    </div>
+  </div>
+
+
+  <!-- la tabella per la visualizzazione dei dati-->
+  <div class="card p-4">
+    <div class="mb-5 p-[10px] flex justify-between items-center">
+      <div>
+        <span class=" bg-[#2c8c745b] p-3 text-[#2C8C74]">Filter by : </span>
+        <span class="p-input-icon-left">
+          <input
+            type="text"
+            pInputText
+            placeholder="Installation"
+            (input)="applyGlobalFilter($event)"
+            class="search-input p-[13px] border-1 "
+          />
+        </span>
+      </div>
+      <div class="bg-[#2c8c745b] p-[5px] rounded-full shadow-md cursor-pointer" (click)="openDialog()">
+        <p class="rounded-full w-[25px] h-[25px] text-center m-1 ">
+          <span class="material-symbols-rounded text-[#2C8C74]">add</span>
+        </p>
+      </div>
+
+    </div>
+    @if(installations.length > 0){
+    <p-table
+      #dt
+      [value]="installations"
+      [paginator]="true"
+      [rows]="7"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Total installations: {totalRecords}"
+      [rowsPerPageOptions]="[10]"
+      styleClass="p-datatable-striped"
+      class="shadow-2xl text-center"
+      [globalFilterFields]="['codeName', 'name']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Installation</th>
+          <th>Alarm</th>
+          <th>Status</th>
+          <th>Edit</th>
+          <th></th>
+          <!-- <th>Details</th> -->
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-install>
+        <tr class="hover:bg-[#2c8c745b] border-1">
+          <td>{{ install.name }}</td>
+          <td>
+            @if(install.numAlarm > 0){
+              <span class="material-symbols-rounded text-2xl text-[red]">warning</span>
+            }
+            @else {
+              <span class="material-symbols-rounded text-2xl text-[#4bd14b]">alarm_off</span>
+            }
+          </td>
+          <td>
+            @if(install.numController == 0){
+              <span class="material-symbols-rounded text-2xl text-[#dfdede]">sync_disabled</span>
+            }
+            @else if(install.numDisconnected > 0){
+              <span class="material-symbols-rounded text-2xl text-[orange]">sync_problem</span>
+            }
+            @else {
+              <span class="material-symbols-rounded text-2xl text-[#4bd14b]">sync</span>
+
+            }
+          </td>
+          <!--
+          clicking here as to trigger an event
+          which opens a dialog and shows the installation name in the input
+          -->
+          <td>
+            <span
+              class="material-symbols-rounded text-[#2C8C74] cursor-pointer text-4xl"
+              (click)="openEditDialog(install)"
+              >edit</span
+            >
+          </td>
+          <td>
+            <span
+              class="material-symbols-rounded text-[#d6d6d6] cursor-not-allowed text-4xl"
+              >settings</span
+            >
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="20" class="font-medium p-4 text-left">No installation found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+    } @else {
+    <p-table
+      [paginator]="true"
+      [rows]="6"
+      [rowHover]="true"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Total devices: {totalRecords}"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      styleClass="p-datatable-striped"
+      class="shadow-2xl"
+      [globalFilterFields]="['installation', 'serialNumber']"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Installation</th>
+          <th>Alarm</th>
+          <th>Status</th>
+          <th>Edit</th>
+          <!-- <th>Details</th> -->
+        </tr>
+        <tr class="bg-white">
+          <td class="m- font-bold p-5">NO INSTALLATION AVAILABLE</td>
+          <!-- non togliere altrimenti sballa la tabella -->
+          <td></td>
+          <td></td>
+          <td></td>
+          <!-- /non togliere altrimenti sballa la tabella -->
+        </tr>
+      </ng-template>
+      <div>tr</div>
+    </p-table>
+    }
+  </div>
+</div>
